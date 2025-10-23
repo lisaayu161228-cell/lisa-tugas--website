@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title> Selamat datang di galery saya ✨</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      padding: 30px 0;
+      text-align: center;
+      color: white;
+      background: linear-gradient(90deg, #42a5f5, #2196f3);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    header span {
+      display: block;
+      font-size: 15px;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    .menu {
+      margin: 25px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #0d47a1;
+      padding: 10px 25px;
+      border-radius: 30px;
+      background: #fff;
+      border: 1px solid #bbdefb;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .menu a:hover {
+      background: #64b5f6;
+      color: white;
+    }
+
+    .menu a.active {
+      background: #1e88e5;
+      color: white;
+    }
+
+    main {
+      background: white;
+      width: 85%;
+      max-width: 900px;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    main h2 {
+      color: #1e88e5;
+      margin-bottom: 15px;
+    }
+
+    main p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    img, video, audio {
+      display: block;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    img {
+      width: 70%;
+      max-width: 460px;
+    }
+
+    video, audio {
+      width: 85%;
+      background: #fafafa;
+      border: 1px solid #ddd;
+    }
+
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      justify-items: center;
+      margin-top: 20px;
+    }
+
+    .post {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .post img, .post video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .post .caption {
+      padding: 10px;
+      font-size: 13px;
+      color: #555;
+      text-align: left;
+    }
+
+    .post .caption b {
+      color: #1e88e5;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    ✨ Selamat datang di galery✨
+    <span>Foto, Video, dan Lagu Favorit</span>
+  </header>
+
+  <div class="menu">
+    <a href="#" class="active" onclick="showContent('home', this)">🏠 Beranda</a>
+    <a href="#" onclick="showContent('foto', this)">📸 Foto</a>
+    <a href="#" onclick="showContent('video', this)">🎥 Video</a>
+    <a href="#" onclick="showContent('audio', this)">🎧 Audio</a>
+  </div>
+
+  <main id="content">
+    <h2>🏠 Beranda</h2>
+    <p><b>Selamat datang di galery saya✨</b><br>
+    klik menu di atas untuk melihat foto video dan audio yaa!!💙</p>
+  </main>
+
+  <script>
+    function showContent(page, el) {
+      const content = document.getElementById('content');
+      document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+      content.style.opacity = 0;
+
+      setTimeout(() => {
+        if (page === 'home') {
+          content.innerHTML = `
+            <h2>🏠 Beranda</h2>
+            <p><b>Selamat datang di galery saya✨</b><br>
+            klik menu di atas untuk melihat foto video dan audio.  
+             💎</p>`;
+        } 
+        else if (page === 'foto') {
+          content.innerHTML = `
+            <h2>📸 Koleksi Foto</h2>
+            <div class="post-grid">
+              <div class="post"><img src="foto.webp" alt="Foto"><div class="caption"><b></b></div></div>
+              <div class="post"><img src="foto.jpg" alt="Foto"><div class="caption"><b></b></div></div>
+              <div class="post"><img src="foto2.webp" alt="Foto"><div class="caption"><b></b></div></div>
+              <div class="post"><img src="gambar.jpg" alt="Foto"><div class="caption"><b></b></div></div>
+               <div class="post"><img src="fotoo.jpg" alt="Foto"><div class="caption"><b></b></div></div>
+            </div>`;
+        } 
+        else if (page === 'video') {
+          content.innerHTML = `
+            <h2>🎥 Video Saya</h2>
+            <div class="post-grid">
+              <div class="post">
+                <video controls preload="none">
+                  <source src="video.mp4" type="video/mp4">
+                </video>
+                <div class="caption"><b>@trigger</b></div>
+              </div>
+              <div class="post">
+                <video controls preload="none">
+                  <source src="video1.mp4" type="video/mp4">
+                </video>
+                <div class="caption"><b>@studygrup</b></div>
+              </div>
+            </div>`;
+        } 
+        else if (page === 'audio') {
+          content.innerHTML = `
+            <h2>🎧 Lagu Favorit</h2>
+            <audio controls preload="none">
+              <source src="audio.mp3" type="audio/mpeg">
+            </audio>
+            <audio controls preload="none">
+              <source src="audioo.mp3" type="audio/mpeg">
+            </audio>`;
+        }
+
+        content.style.opacity = 1;
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>
